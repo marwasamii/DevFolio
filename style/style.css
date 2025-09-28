@@ -1,0 +1,386 @@
+:root {
+    --bg-gray: #f5f5f5;
+    --main-color: #0078ff;
+    --secondary-color: #cde1f8;
+
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* Start Navnbar */
+
+.navbar {
+    background-color: #040404;
+}
+
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu>.dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+}
+
+.dropdown-submenu:hover>.dropdown-menu {
+    display: block;
+}
+
+.navbar ul li {
+    white-space: nowrap;
+    padding: 10px 0 10px 30px;
+}
+
+.navbar .nav-item .nav-link {
+    position: relative;
+}
+
+.navbar .nav-item .nav-link::after {
+    content: '';
+    width: 0;
+    background-color: #fff;
+    height: 1px;
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    transition: all 0.4s ease;
+}
+
+.navbar .nav-item .nav-link:hover::after {
+    width: 100%;
+}
+
+:root:not(:has(:target)) li a[href="#"]::after {
+    width: 100%;
+}
+
+:root:has(#about:target) li a[href="#about"]::after,
+:root:has(#work:target) li a[href="#work"]::after,
+:root:has(#blog:target) li a[href="#blog"]::after,
+:root:has(#dropdown:target) li a[href="#dropdown"]::after,
+:root:has(#contact:target) li a[href="#contact"]::after {
+    width: 100%;
+
+}
+@media (max-width: 991.98px) {
+    .navbar-toggler-icon {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+/* End Navnbar */
+
+/* Start Home  */
+#home {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.447), rgba(0, 0, 0, 0.447)),
+        url('../images/hero-bg.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+#home .content {
+    width: 100%;
+}
+
+#typed-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    font-family: sans-serif;
+    border-right: 2px solid black;
+    padding-right: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* End Home  */
+
+/* Start About */
+#about {
+    background-color: var(--bg-gray);
+
+    img {
+        border-radius: 5px;
+    }
+}
+
+.skill-diagram {
+    position: relative;
+}
+
+.skill-diagram>p::after {
+    content: '';
+    height: 10px;
+    width: 100%;
+    position: absolute;
+    top: 102%;
+    left: 0;
+}
+
+.skill-diagram .html::after {
+    background-image: linear-gradient(to right, var(--main-color) 85%, var(--secondary-color) 85%);
+}
+
+.skill-diagram .css::after {
+    background-image: linear-gradient(to right, var(--main-color) 75%, var(--secondary-color) 75%);
+}
+
+.skill-diagram .php::after {
+    background-image: linear-gradient(to right, var(--main-color) 50%, var(--secondary-color) 50%);
+}
+
+.skill-diagram .js::after {
+    background-image: linear-gradient(to right, var(--main-color) 90%, var(--secondary-color) 90%);
+}
+
+.right-item h3 {
+    position: relative;
+}
+
+.right-item h3::after {
+    content: '';
+    height: 3px;
+    background-color: var(--main-color);
+    position: absolute;
+    width: 20%;
+    left: 0;
+    top: 100%;
+
+}
+
+/* End About */
+
+/* Start Services */
+#services {
+    background-color: var(--bg-gray);
+}
+
+#services .round {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: white;
+    border: 10px solid var(--main-color);
+    transition: all ease-in-out .3s;
+}
+
+#services .content:hover .round {
+    background-color: var(--main-color);
+    border-color: var(--secondary-color);
+    color: #fff;
+
+}
+
+/* End Services */
+
+/* Start section i donnot know its name */
+.numeration {
+    background-image: linear-gradient(to right, #0077ffd4, #0077ffd4), url('../images/post-3.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+
+}
+
+.numeration .rounded {
+    width: 80px;
+    height: 80px;
+    border: 10px solid var(--secondary-color);
+}
+
+/* End section i donnot know its name */
+
+/* Start work */
+#work {
+    background-color: var(--bg-gray);
+
+    .content {
+        border: 10px solid var(--bg-gray);
+
+        .shapee {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: white;
+            border: solid 3px var(--main-color);
+
+            svg {
+                color: var(--main-color);
+            }
+        }
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    .caption span {
+        color: rgb(78, 78, 78);
+        font-size: 13px;
+
+    }
+
+    .caption .color {
+        color: var(--main-color);
+    }
+}
+
+.content figure {
+    overflow: hidden;
+}
+
+.content img {
+    transition: transform 1s;
+}
+
+#work .content:hover img {
+    transform: scale(1.5);
+}
+
+/* End work */
+
+/* Start Blog */
+#blog {
+    background-color: var(--bg-gray);
+}
+
+#blog .foot figure {
+    width: 18%;
+}
+
+#blog .line {
+    position: relative;
+    padding-bottom: 10px;
+}
+
+#blog .line::after {
+    content: '';
+    width: 100px;
+    height: 3px;
+    background-color: var(--main-color);
+    position: absolute;
+    top: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#blog .btn {
+    position: relative;
+}
+
+#blog .btn::after {
+    content: 'TRAVEL';
+    text-align: center;
+    background-color: var(--main-color);
+    color: #fff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 95%;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+/* End Blog */
+
+/* Start Carousel */
+.testimonial-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    margin: 0 auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.carousel {
+    background-image: linear-gradient(to right, #0077ffd4, #0077ffd4), url('../images/overlay-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    display: none !important;
+}
+
+/* Start Carousel */
+/* Start Cintact */
+#contact {
+    background-image: linear-gradient(to right, #0077ffd4, #0077ffd4), url('../images/overlay-bg.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+#contact h5 {
+    position: relative;
+    padding-bottom: 8px;
+}
+
+#contact h5::after {
+    content: '';
+    width: 100px;
+    height: 3px;
+    background-color: var(--main-color);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+#contact button {
+    padding: 10px 20px;
+}
+
+#contact input,
+#contact textarea {
+    border: solid #eff1f3 1px;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+    border: 1px solid var(--main-color);
+    box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.3);
+    outline: none;
+}
+
+#contact ul {
+    padding-left: 0;
+}
+
+#contact ul li {
+    list-style: none;
+    margin: 7px 0;
+}
+
+#contact .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: solid 3px var(--main-color);
+    transition: all .5s ease-in-out
+}
+
+#contact .icon:hover {
+    background-color: var(--main-color);
+    border-color: var(--secondary-color);
+    color: #fff;
+}
+
+/* End Contact */
+/* Start Footer */
+footer {
+    background-color: rgb(22, 106, 214);
+    color: white;
+    text-align: center;
+}
+
+/* End Footer */
